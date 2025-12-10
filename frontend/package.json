@@ -14,6 +14,7 @@
         "prepare": "husky"
     },
     "dependencies": {
+        "@stripe/stripe-js": "^7.8.0",
         "axios": "^1.11.0",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -22,7 +23,11 @@
         "react": "^19.1.0",
         "react-dom": "^19.1.0",
         "react-icons": "^5.5.0",
+        "react-markdown": "^10.1.0",
         "react-router-dom": "^7.7.1",
+        "remark-gfm": "^4.0.1",
+        "socket.io-client": "^4.8.1",
+        "start": "^5.1.0",
         "tailwind-variants": "^2.0.0"
     },
     "devDependencies": {

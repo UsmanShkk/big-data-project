@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, Link, useLocation } from 'react-router-dom'
-import { loginUser } from '../../api'
+import { loginUser,addToCart } from '../../api'
 import { ChefHat, Mail, Lock, ArrowLeft, Sparkles } from 'lucide-react'
 
 const BG_IMG =
@@ -39,6 +39,8 @@ useEffect(() => {
           ? '/admin-panel'
           : role === 'Customer'
           ? '/customer-panel'
+          : role == 'Delivery'
+          ? '/agentportal'
           : null
 
       // Only navigate if we actually have a target and we're not already there
@@ -69,12 +71,31 @@ const handleSubmit = async (e) => {
   try {
     const res = await loginUser(form)
     alert('Login successful!')
+
+
+    // ...
+    
+    // Check for pending cart action
+    const pendingAction = localStorage.getItem('pendingCartAction')
+    if (pendingAction) {
+      const { mealId, quantity } = JSON.parse(pendingAction)
+      
+      // Call your addToCart API from api.js
+      await addToCart(mealId, quantity)
+    
+      localStorage.removeItem('pendingCartAction')
+      navigate('/cart', { replace: true }) // ensures no back to customer panel issue
+      return
+    }
+    
     const role = res.data.user.role
     if (role === 'Admin') {
       navigate('/admin-panel')
     } else if (role === 'Customer') {
       navigate('/customer-panel')
-    } else {
+    } else if (role === 'Delivery') {
+      navigate('/agentportal')
+    }else {
       navigate('/')
     }
   } catch (err) {

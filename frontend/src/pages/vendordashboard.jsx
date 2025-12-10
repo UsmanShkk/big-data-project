@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
 import { useNavigate, Link } from "react-router-dom"
+import { io } from "socket.io-client";
 import {
   fetchVendorMeals,
   createMeal,
@@ -7,18 +8,22 @@ import {
   deleteMeal,
   authVendor,
 } from "./../api"
-
+import VendorOrders from "../components/notification";
 
 
 export default function VendorDashboard() {
   const navigate = useNavigate()
 
+  const [orders, setOrders] = useState([]);
+  const [showChatDialog, setShowChatDialog] = useState(true);
+  const [newOrder, setNewOrder] = useState(null);
   const [meals, setMeals] = useState([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
   const [toast, setToast] = useState("")
   const [confirmDeleteId, setConfirmDeleteId] = useState(null)
+  const [vendorId, setVendorId] = useState(null) // Add vendor ID state
 
   const [selectedImage, setSelectedImage] = useState(null) // File
   const [form, setForm] = useState({
@@ -60,6 +65,7 @@ export default function VendorDashboard() {
         }
   
         console.log("Vendor authenticated:", vendor);
+        setVendorId(vendor.id); // Store vendor ID
   
         if (vendor.status === "approved") {
           await loadMeals(); // Load meals only if approved
@@ -326,7 +332,6 @@ export default function VendorDashboard() {
     if (form.imageUrl) return form.imageUrl
     return ""
   }, [selectedImage, form.imageUrl])
-
   return (
     <div className="min-h-screen bg-neutral-50">
       {/* Top bar */}
@@ -354,13 +359,103 @@ export default function VendorDashboard() {
             </svg>
             Home
           </Link>
+          
+          
           <div className="ml-auto flex items-center gap-3">
-            <span className="inline-flex items-center gap-2 text-sm text-gray-500">
-              Vendor Dashboard
-            </span>
+      <span className="inline-flex items-center gap-2 text-sm text-gray-500">
+        Vendor Dashboard
+      </span>
+      <VendorOrders vendorId={vendorId} />
+
+      {/* Chatbot Button */}
+      <Link
+        to="/vendor-chatbot"
+        className="inline-flex items-center gap-2 rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700 transition"
+      >
+        AI Meal Prep Planner
+      </Link>
+
+      {/* Orders Page Button */}
+      <Link
+        to='/vendororder'
+        className="inline-flex items-center gap-2 rounded bg-green-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-green-700 transition"
+      >
+        View Orders
+      </Link>
+    </div>
+
+      </div>
+    </header>
+
+      {/* Chat Dialog Popup - Bottom Right with Slide Animation */}
+      {showChatDialog && (
+        <div className="fixed bottom-20 right-6 z-50 animate-slide-in-right">
+          <div className="bg-white rounded-lg shadow-2xl max-w-xs w-64 border border-gray-200">
+            <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-2 rounded-t-lg">
+              <div className="flex justify-between items-center">
+                <div className="flex items-center space-x-1">
+                  <span className="text-sm">👨‍🍳</span>
+                  <h3 className="text-xs font-bold">Prep Your Meals</h3>
+                </div>
+                <button
+                  onClick={() => setShowChatDialog(false)}
+                  className="text-white hover:text-gray-200 text-sm w-5 h-5 flex items-center justify-center"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+            <div className="p-3">
+              <p className="text-gray-700 text-xs mb-2">
+                🍽️ Get AI help for meal prep!
+              </p>
+              <div className="bg-gray-50 p-2 rounded mb-2">
+                <p className="text-xs text-gray-600 font-medium mb-1">
+                  ✨ I help with:
+                </p>
+                <ul className="text-xs text-gray-500 space-y-0.5">
+                  <li>• Recipe optimization</li>
+                  <li>• Ingredient sourcing</li>
+                  <li>• Menu planning</li>
+                </ul>
+              </div>
+              <div className="flex space-x-1">
+                <button
+                  onClick={() => {
+                    setShowChatDialog(false);
+                    navigate('/vendor-chatbot');
+                  }}
+                  className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white px-2 py-1.5 rounded text-xs font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-200"
+                >
+                  👨‍🍳 Chat
+                </button>
+                <button
+                  onClick={() => setShowChatDialog(false)}
+                  className="px-2 py-1.5 border border-gray-300 text-gray-600 rounded hover:bg-gray-50 transition-colors text-xs"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </header>
+      )}
+
+      <style jsx>{`
+        @keyframes slide-in-right {
+          from {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+        .animate-slide-in-right {
+          animation: slide-in-right 0.5s ease-out forwards;
+        }
+      `}</style>
 
       {/* Hero */}
       <section className="relative">
@@ -784,8 +879,7 @@ export default function VendorDashboard() {
         </div>
       )}
     </div>
-  )
-}
+  )}
 
 /* UI helpers */
 

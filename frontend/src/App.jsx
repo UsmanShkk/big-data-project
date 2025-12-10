@@ -18,6 +18,19 @@ import VendorDashboard  from './pages/vendordashboard';
 import VendorLogin from './components/Auth/loginvendor';
 import GetAllMeals from './components/mealspage';
 import MealDetails  from './components/Mealdetails';
+import VendorChatbot from './components/vendorchatbot';
+import MealChatbot from './components/customerchatbot';
+import UpdateProfile from './components/profileupdation';
+import CartPage from './components/cartpage';
+import PreferencesForm from './pages/preferencespage';
+
+import CheckoutPage from './pages/checkout';
+import OrderTracking from './pages/OrderTracking';
+import VendorOrdersPage from './pages/vendororder';
+import StripeCheckout from './components/stripecheckout';
+import AgentPortal from './pages/agentpage';
+import MealPlan from './pages/mealsplan';
+
 
 function AppWrapper() {
   const [user, setUser] = useState(null);
@@ -46,6 +59,17 @@ function AppWrapper() {
       <Route path="/vendor-login" element ={<VendorLogin />} />
       <Route path="/meals" element = {<GetAllMeals />} />
       <Route path="/meal/:mealId" element={<MealDetails />} />
+      <Route path='/vendor-chatbot' element = {<VendorChatbot />} />
+      <Route path='/chatbot' element = {<MealChatbot />} />
+      <Route path='/update-profile' element = {<UpdateProfile />} />
+      <Route path='/cart' element = {<CartPage />} />
+      <Route path='/preferences' element={<PreferencesForm />} />
+      <Route path ='/checkout' element={<CheckoutPage />} />
+      <Route path ='/orderchecking' element={<OrderTracking />} />
+      <Route path ='/vendororder' element ={<VendorOrdersPage />} />
+      <Route path ='/stripe' element = {<StripeCheckout />} />
+      <Route path ='/agentportal' element = {<AgentPortal />} />
+      <Route path ='/mealsplan' element = {<MealPlan />} />
     </Routes>
   );
 }

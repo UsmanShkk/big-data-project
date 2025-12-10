@@ -1,12 +1,16 @@
-import { useParams } from 'react-router-dom';
+import { useParams,useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { getmealbyId } from '../api';
+import { getmealbyId,getCurrentUser,addToCart } from '../api';
 import { MapPin, AlertTriangle, UtensilsCrossed } from 'lucide-react'; // Optional icons
 
 const MealDetails = () => {
+  const navigate = useNavigate();
   const { mealId } = useParams();
   const [meal, setMeal] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [quantity, setQuantity] = useState(1);
+  const [addedToCartMessage, setAddedToCartMessage] = useState('');
+
 
   useEffect(() => {
     const fetchMeal = async () => {
@@ -19,9 +23,29 @@ const MealDetails = () => {
         setLoading(false);
       }
     };
-
+ 
     fetchMeal();
   }, [mealId]);
+  
+  const handleAddToCart = async () => {
+    try {
+      await getCurrentUser(); // will throw 401 if not logged in
+      await addToCart(mealId, quantity);
+      setAddedToCartMessage('Item successfully added to cart!');
+      setTimeout(() => setAddedToCartMessage(''), 3000); // Clear message after 3 seconds
+    } catch (err) {
+      if (err.response?.status === 401) {
+        // save pending action
+        localStorage.setItem(
+          'pendingCartAction',
+          JSON.stringify({ mealId, quantity })
+        );
+        navigate('/login');
+      } else {
+        console.error(err);
+      }
+    }
+  };
 
   if (loading) return <p className="text-center mt-10 text-lg">Loading...</p>;
   if (!meal) return <p className="text-center text-red-600 mt-10">Meal not found</p>;
@@ -37,7 +61,35 @@ const MealDetails = () => {
       <div>
         <h1 className="text-4xl font-extrabold text-gray-900 mb-2">{meal.name}</h1>
         <p className="text-green-600 text-2xl font-semibold">Rs. {meal.price}</p>
+    
+      <div className="flex items-center gap-2 mt-4">
+        <input
+          type="number"
+          value={quantity}
+          min={1}
+          onChange={(e) => setQuantity(Number(e.target.value))}
+          className="border p-1 w-16 text-center"
+        />
+        <button
+          onClick={handleAddToCart}
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+        >
+          Add to Cart
+        </button>
+        <button
+          onClick={() => navigate('/cart')}
+          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
+        >
+          View Cart
+        </button>
       </div>
+      
+      {addedToCartMessage && (
+        <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mt-2">
+          {addedToCartMessage}
+        </div>
+      )}
+    </div>
 
       {meal.description && (
         <section>

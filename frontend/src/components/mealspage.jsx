@@ -1,7 +1,7 @@
 import { allmeals } from './../api';
 import { Search, Filter, X, MapPin, Navigation } from 'lucide-react';
 import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link,useNavigate } from 'react-router-dom';
 
 // Location Permission Component
 const LocationPermissionPage = ({ onLocationGranted, onLocationDenied }) => {
@@ -411,6 +411,7 @@ const SmoothRangeSlider = ({
 };
 
 export default function Meals() {
+  const navigate = useNavigate();
   const [meals, setMeals] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
   
@@ -697,6 +698,13 @@ export default function Meals() {
           >
             ⬅️ Back to Home
           </Link>
+           {/* Go to Cart (right) */}
+            <button
+              onClick={() => navigate("/cart")}
+              className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition"
+            >
+              🛒 View  Your Cart
+            </button>
         </div>
 
           {/* Search and Filter Toggle */}

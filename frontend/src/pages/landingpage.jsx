@@ -115,11 +115,11 @@ const Landing = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
     
     const foodSlides = [
-      {
-        image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1200&h=600&q=80",
-        title: "Gourmet Burgers",
-        subtitle: "Juicy & perfectly crafted"
-      },
+      // {
+      //   image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1200&h=600&q=80",
+      //   title: "Gourmet Burgers",
+      //   subtitle: "Juicy & perfectly crafted"
+      // },
       {
         image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&h=600&q=80",
         title: "Wood-Fired Pizza",
@@ -130,11 +130,11 @@ const Landing = () => {
         title: "Crispy Fried Chicken",
         subtitle: "Golden & delicious"
       },
-      {
-        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=1200&h=600&q=80",
-        title: "Loaded Nachos",
-        subtitle: "Cheesy comfort food"
-      },
+      // {
+      //   image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?auto=format&fit=crop&w=1200&h=600&q=80",
+      //   title: "Loaded Nachos",
+      //   subtitle: "Cheesy comfort food"
+      // },
       {
         image: "https://images.unsplash.com/photo-1551782450-17144efb9c50?auto=format&fit=crop&w=1200&h=600&q=80",
         title: "Classic Hot Dogs",
